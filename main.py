@@ -9,7 +9,7 @@ SKILL_ALIASES = {
     "c++": "cpp", "cpp": "cpp",
     "r": "r",
     "kotlin": "kotlin",
-    # ML / Data
+    
     "machinelearning": "machine_learning", "machine learning": "machine_learning",
     "ml": "machine_learning", "sklearn": "machine_learning",
     "deeplearning": "deep_learning", "deep learning": "deep_learning",
@@ -114,8 +114,6 @@ def normalize_skills(raw_string):
                 if canon not in seen:
                     canonical.append(canon)
                     seen.add(canon)
-            # else: discard unknown token
-
     return canonical
 
 
@@ -129,7 +127,6 @@ def build_vocabulary(resumes):
 def compute_tfidf(resumes, vocab):
     N_docs = len(resumes)
 
-    # Document frequency
     df = {skill: 0 for skill in vocab}
     for r in resumes:
         for skill in r["skills"]:
